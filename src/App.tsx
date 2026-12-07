@@ -7,6 +7,7 @@ import { AccountPage } from "@/pages/AccountPage"
 import { AdminPage } from "@/pages/AdminPage"
 import { LoginPage, VerifyPage } from "@/pages/AuthPages"
 import { BrowsePage } from "@/pages/BrowsePage"
+import { BusinessPage } from "@/pages/BusinessPage"
 import { CheckInPage } from "@/pages/CheckInPage"
 import { EventPage } from "@/pages/EventPage"
 import { FindTicketsPage } from "@/pages/FindTicketsPage"
@@ -37,6 +38,7 @@ type Route = { pattern: string; render: (params: Record<string, string>) => Reac
 
 const ROUTES: Route[] = [
   { pattern: "/", render: () => <LandingPage /> },
+  { pattern: "/business", render: () => <BusinessPage /> },
   { pattern: "/events", render: () => <BrowsePage />, tabBar: true },
   { pattern: "/events/:eventId", render: (p) => <EventPage eventId={p.eventId} /> },
   // The link organizers share. Same page as above, looked up by slug.

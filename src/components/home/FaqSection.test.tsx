@@ -20,7 +20,7 @@ describe("FaqSection", () => {
 
     fireEvent.click(spots)
     expect(spots.getAttribute("aria-expanded")).toBe("true")
-    expect(screen.getByRole("button", { name: "Is it free to post a plan?" }).getAttribute("aria-expanded")).toBe("false")
+    expect(screen.getByRole("button", { name: "Is it free to create an event?" }).getAttribute("aria-expanded")).toBe("false")
 
     fireEvent.click(spots)
     expect(spots.getAttribute("aria-expanded")).toBe("false")
@@ -31,7 +31,7 @@ describe("FaqSection", () => {
     const toggle = screen.getByRole("button", { name: "Do guests need an account?" })
     const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "")
 
-    expect(panel?.textContent).toContain("Only to reserve.")
+    expect(panel?.textContent).toContain("Guests book with a name and an email.")
     expect(panel?.getAttribute("aria-labelledby")).toBe(toggle.id)
   })
 })
