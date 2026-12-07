@@ -31,7 +31,7 @@ describe("WaitlistSection", () => {
     expect(url).toBe("/api/waitlist")
     expect(JSON.parse(init.body as string)).toEqual({
       email: "ada@example.com",
-      city: "Lagos",
+      city: "",
       audience: "business",
       kinds: ["Markets", "Parties"],
       company: "",

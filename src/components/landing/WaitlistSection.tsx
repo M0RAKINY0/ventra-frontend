@@ -38,7 +38,7 @@ const COPY = {
 export function WaitlistSection({ audience }: { audience: Audience }) {
   const copy = COPY[audience]
   const [email, setEmail] = useState("")
-  const [city, setCity] = useState("Lagos")
+  const [city, setCity] = useState("")
   const [kinds, setKinds] = useState<string[]>(["Markets"])
   const [company, setCompany] = useState("")
   const [status, setStatus] = useState<"open" | "sending" | "done">("open")
