@@ -4,7 +4,7 @@ import { Container, EmptyState, ErrorState, Loading, Sheet } from "@/components/
 import { SiteHeader } from "@/components/shell"
 import { api, type EventQuery } from "@/lib/api"
 import { CATEGORIES, CATEGORY_LABELS, coverFor, eventPath, lowestPrice, shortDate, spotsLeft, time } from "@/lib/format"
-import { Link } from "@/lib/router"
+import { Link, useRouter } from "@/lib/router"
 import { useAsync } from "@/lib/use-async"
 import { cn } from "@/lib/utils"
 import type { EventCategory, Paginated, VentraEvent } from "@/types/api"
@@ -40,11 +40,24 @@ function dateRange(when: When, now = new Date()): Pick<EventQuery, "from" | "to"
 
 const PAGE_SIZE = 12
 
+/** Reads ?q=, ?category= and ?when= so other pages can link straight to a filtered list. */
+function initialFilters(params: URLSearchParams) {
+  const category = params.get("category") as EventCategory | null
+  const when = params.get("when") as When | null
+  return {
+    query: params.get("q")?.trim() ?? "",
+    category: category && CATEGORIES.includes(category) ? category : ("ALL" as const),
+    when: when && when in WHEN_LABELS ? when : ("any" as const),
+  }
+}
+
 export function BrowsePage() {
-  const [search, setSearch] = useState("")
-  const [debounced, setDebounced] = useState("")
-  const [category, setCategory] = useState<EventCategory | "ALL">("ALL")
-  const [when, setWhen] = useState<When>("any")
+  const { search: params } = useRouter()
+  const [initial] = useState(() => initialFilters(params))
+  const [search, setSearch] = useState(initial.query)
+  const [debounced, setDebounced] = useState(initial.query)
+  const [category, setCategory] = useState<EventCategory | "ALL">(initial.category)
+  const [when, setWhen] = useState<When>(initial.when)
   const [slide, setSlide] = useState(0)
 
   useEffect(() => {

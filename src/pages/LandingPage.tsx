@@ -1,62 +1,46 @@
-import { useState } from "react"
-import "@/App.css"
-import { CreateEventDrawer } from "@/components/events/CreateEventDrawer"
-import { EventDetailDialog } from "@/components/events/EventDetailDialog"
-import { VentraHero } from "@/components/hero/VentraHero"
-import { AudienceSection } from "@/components/home/AudienceSection"
-import { FaqSection } from "@/components/home/FaqSection"
+import "@/components/landing/landing.css"
 import { GlobeSection } from "@/components/home/GlobeSection"
-import { HowToUseSection } from "@/components/home/HowToUseSection"
-import { SharePlanSection } from "@/components/home/SharePlanSection"
-import { SiteFooter } from "@/components/home/SiteFooter"
+import { WaveHero } from "@/components/landing/Heroes"
+import { CheckoutSection, BrowseSection, FindTicketsSection, TicketSection } from "@/components/landing/IndividualSections"
+import { EndBand, LandingFooter } from "@/components/landing/LandingChrome"
+import { WaitlistSection } from "@/components/landing/WaitlistSection"
 import { demoEvents } from "@/data/events"
-import { buildEventFromDraft } from "@/lib/event-draft"
-import { useRouter } from "@/lib/router"
-import type { Event, EventDraft } from "@/types/events"
 
-/** The redesigned Ventra landing page from main (Figma redesign). It still runs on local demo events. */
+/** Ventra for people going out. The Business page lives at /business. */
 export function LandingPage() {
-  const { navigate } = useRouter()
-  const [events, setEvents] = useState<Event[]>(demoEvents)
-  const [activeEventId, setActiveEventId] = useState(demoEvents[0].id)
-  const [isCreateOpen, setIsCreateOpen] = useState(false)
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
-
-  const navigateTo = (nextPath: string) => {
-    setSelectedEvent(null)
-    navigate(nextPath)
-  }
-
-  const handleCreate = (draft: EventDraft) => {
-    const event = buildEventFromDraft(draft, `event-${crypto.randomUUID()}`)
-    setEvents((previousEvents) => [...previousEvents, event])
-    setActiveEventId(event.id)
-  }
-
-  const handleReserve = () => navigateTo("/login")
-
   return (
-    <div className="events-app" id="top">
+    <div className="lp" id="top">
       <main>
-        <VentraHero
-          activeEventId={activeEventId}
-          events={events}
-          onActiveChange={setActiveEventId}
-          onCreate={() => setIsCreateOpen(true)}
-          onOpen={setSelectedEvent}
+        <WaveHero />
+        <BrowseSection />
+        <GlobeSection events={demoEvents} />
+        <CheckoutSection />
+        <TicketSection />
+        <FindTicketsSection />
+        <WaitlistSection audience="individual" />
+        <EndBand
+          body="Pick one, book it with a name and an email, and you're done before the group chat agrees on a time."
+          photos={["sketch", "night", "street"]}
+          primary={{ to: "/events", label: "Browse events" }}
+          secondary={{ to: "#find-tickets", label: "Find my tickets" }}
+          title={
+            <>
+              This weekend's plans
+              <br />
+              are already up
+            </>
+          }
         />
-
-        <AudienceSection />
-        <GlobeSection events={events} />
-        <HowToUseSection />
-        <FaqSection />
-        <SharePlanSection onCreate={handleCreate} />
       </main>
-
-      <SiteFooter onNavigate={navigateTo} />
-
-      <CreateEventDrawer onCreate={handleCreate} onOpenChange={setIsCreateOpen} open={isCreateOpen} />
-      <EventDetailDialog event={selectedEvent} onClose={() => setSelectedEvent(null)} onReserve={handleReserve} />
+      <LandingFooter
+        links={[
+          { to: "/events", label: "Browse events" },
+          { to: "/find-tickets", label: "Find my tickets" },
+          { to: "/business", label: "Host an event" },
+          { to: "/terms", label: "Terms" },
+          { to: "/privacy", label: "Privacy" },
+        ]}
+      />
     </div>
   )
 }

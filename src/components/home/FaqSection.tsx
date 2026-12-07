@@ -4,30 +4,32 @@ import { useId, useState } from "react"
 // TODO: replace [FEE] with Ventra's ticket fee once it's set.
 const questions = [
   {
-    question: "Is it free to post a plan?",
+    question: "Is it free to create an event?",
     answer:
-      "Yes. Listing a plan is free. If you sell tickets, Ventra keeps a small fee from each paid ticket ([FEE]%). Free plans never cost anything.",
+      "Yes. Creating an event is free. If you sell tickets, Ventra keeps a small fee from each paid ticket ([FEE]%). Free events never cost anything.",
   },
   {
-    question: "Can I change or delete my plan after it goes live?",
-    answer: "Yes. Edit the details or delete the plan whenever you need to. Changes show up in the guide straight away.",
+    question: "Can I change or cancel my event after it goes live?",
+    answer:
+      "Yes. Edit the details whenever you need to and the page updates for everyone. If you cancel, every ticket switches to cancelled and each guest gets an email.",
   },
   {
     question: "Can I limit how many people come?",
-    answer: "Yes. Set the number of spots when you post. Once they are all reserved, reservations close on their own.",
+    answer: "Yes. Set the number of spots when you create the event. Once they are all reserved, booking closes on its own.",
   },
   {
     question: "How do guests get in on the day?",
     answer:
-      "Everyone who reserves gets a ticket with a QR code in Ventra. They show it at the door, so you know who is on the list.",
+      "Every ticket has a QR code. Open the door view on your phone and scan it. Each code works once, so a forwarded screenshot shows up as already scanned.",
   },
   {
-    question: "Who can see my plan?",
-    answer: "Anyone browsing Ventra. Once you publish, your plan shows up in the guide for people nearby.",
+    question: "Who can see my event?",
+    answer: "Anyone with the link, and anyone browsing Ventra. Once you publish, the event shows up for people nearby.",
   },
   {
     question: "Do guests need an account?",
-    answer: "Only to reserve. Signing in keeps their ticket saved and ready at the door. Browsing plans needs no account.",
+    answer:
+      "No. Guests book with a name and an email. They can sign in later to keep their tickets in one place.",
   },
 ]
 
@@ -37,12 +39,12 @@ export function FaqSection() {
 
   return (
     <section aria-labelledby="faq-title" className="faq" id="faq">
-      <div className="faq-inner">
+      <div className="i-wrap faq-inner">
         <div className="faq-copy">
-          <h2 className="faq-heading" id="faq-title">
+          <h2 className="i-h2" id="faq-title">
             Questions hosts ask.
           </h2>
-          <p className="faq-lede">The short answers before you post your first plan.</p>
+          <p className="faq-lede">The short answers before you create your first event.</p>
         </div>
 
         <div className="faq-list">

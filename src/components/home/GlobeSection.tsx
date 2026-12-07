@@ -1,5 +1,7 @@
+import { ArrowRight } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { eventSrcSet } from "@/lib/event-image"
+import { Link } from "@/lib/router"
 import { createGlobe, decodeLandDots, type GlobeFrame, type GlobeRoute } from "@/lib/globe"
 import type { Event } from "@/types/events"
 
@@ -111,20 +113,24 @@ export function GlobeSection({ events }: GlobeSectionProps) {
   }, [])
 
   return (
-    <section aria-labelledby="globe-title" className="globe">
-      <div className="globe-inner">
+    <section aria-labelledby="globe-title" className="globe" id="anywhere">
+      <div className="i-wrap globe-inner">
         <div className="globe-copy">
           <h2 className="globe-heading" id="globe-title">
-            Anywhere
+            Tickets anywhere
             <br />
             round the
             <br />
             <span>globe!</span>
           </h2>
           <p className="globe-lede">
-            Land in a new city and the good plans are already waiting. Hosts post a flyer once, and it lands in the
-            guide for anyone nearby.
+            In a new city for the weekend? Open Ventra and the plans are already listed. Book with a name and an email,
+            then walk in with the QR on your phone.
           </p>
+          <Link className="globe-link" to="/events">
+            Browse events by city
+            <ArrowRight aria-hidden="true" size={18} strokeWidth={2.2} />
+          </Link>
         </div>
 
         <div aria-hidden="true" className="globe-stage">
