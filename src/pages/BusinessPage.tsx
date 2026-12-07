@@ -18,8 +18,7 @@ export function BusinessPage() {
         <FaqSection />
         <WaitlistSection audience="business" />
         <EndBand
-          // TODO: replace [YOUR FEE] with the paid ticket fee once it's set.
-          body="Make the page, share the link, and scan people in. Free events cost nothing to run. Paid ticket fees: [YOUR FEE]."
+          body="Make the page, share the link, and scan people in. Free events cost nothing to run."
           photos={["clay", "rooftop", "sketch"]}
           primary={{ to: "/hosting/new", label: "Create event" }}
           secondary={{ to: "#dashboard", label: "See the dashboard" }}

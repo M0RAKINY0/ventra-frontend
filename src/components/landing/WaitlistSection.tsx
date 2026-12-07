@@ -29,8 +29,7 @@ const COPY = {
     ),
     lede: "We're letting hosts in before buyers. Join the host waitlist, tell us what you run, and we'll help you set up your first event before launch day.",
     button: "Join the host waitlist",
-    // TODO: replace [REPLY TIME] once the team agrees on a reply window.
-    small: "We reply within [REPLY TIME] to set up your first event.",
+    small: "We reply to help you set up your first event.",
     done: (email: string, city: string) => `We'll email ${email} to set up your first event in ${city}.`,
     pass: "Ventra · host early access",
   },
@@ -167,8 +166,7 @@ export function WaitlistSection({ audience }: { audience: Audience }) {
               <div className="w-pass-top">
                 <span className="w-pass-label">{copy.pass}</span>
                 <span className="w-pass-city">{cityShown}</span>
-                {/* TODO: replace [LAUNCH DATE] once the launch date is set. */}
-                <span className="w-pass-date">Opens [LAUNCH DATE]</span>
+                <span className="w-pass-date">Opening soon</span>
               </div>
               <div className="w-pass-perf" />
               <div className="w-pass-bottom">

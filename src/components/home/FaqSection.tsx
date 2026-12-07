@@ -1,12 +1,11 @@
 import { Plus } from "lucide-react"
 import { useId, useState } from "react"
 
-// TODO: replace [FEE] with Ventra's ticket fee once it's set.
 const questions = [
   {
     question: "Is it free to create an event?",
     answer:
-      "Yes. Creating an event is free. If you sell tickets, Ventra keeps a small fee from each paid ticket ([FEE]%). Free events never cost anything.",
+      "Yes. Creating an event is free. If you sell tickets, Ventra keeps a small fee from each paid ticket. Free events never cost anything.",
   },
   {
     question: "Can I change or cancel my event after it goes live?",
