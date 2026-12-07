@@ -29,7 +29,7 @@ const COPY = {
     ),
     lede: "We're letting hosts in before buyers. Join the host waitlist, tell us what you run, and we'll help you set up your first event before launch day.",
     button: "Join the host waitlist",
-    small: "We reply to help you set up your first event.",
+    small: null,
     done: (email: string, city: string) => `We'll email ${email} to set up your first event in ${city}.`,
     pass: "Ventra · host early access",
   },
@@ -38,7 +38,7 @@ const COPY = {
 export function WaitlistSection({ audience }: { audience: Audience }) {
   const copy = COPY[audience]
   const [email, setEmail] = useState("")
-  const [city, setCity] = useState("Lagos")
+  const [city, setCity] = useState("")
   const [kinds, setKinds] = useState<string[]>(["Markets"])
   const [company, setCompany] = useState("")
   const [status, setStatus] = useState<"open" | "sending" | "done">("open")
@@ -155,7 +155,7 @@ export function WaitlistSection({ audience }: { audience: Audience }) {
                   <button className="i-btn i-btn-orange" disabled={status === "sending"} type="submit">
                     {status === "sending" ? "Joining…" : copy.button}
                   </button>
-                  <p className="w-small">{copy.small}</p>
+                  {copy.small ? <p className="w-small">{copy.small}</p> : null}
                 </div>
               </form>
             )}
@@ -166,7 +166,6 @@ export function WaitlistSection({ audience }: { audience: Audience }) {
               <div className="w-pass-top">
                 <span className="w-pass-label">{copy.pass}</span>
                 <span className="w-pass-city">{cityShown}</span>
-                <span className="w-pass-date">Opening soon</span>
               </div>
               <div className="w-pass-perf" />
               <div className="w-pass-bottom">
