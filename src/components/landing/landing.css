@@ -314,7 +314,6 @@
 .w-pass-top { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 18px; }
 .w-pass-label { font-family: var(--lp-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
 .w-pass-city { font-family: var(--lp-display); font-weight: 700; font-stretch: 75%; font-variation-settings: "wdth" 75, "opsz" 96; font-size: 56px; line-height: 0.9; text-transform: uppercase; overflow-wrap: anywhere; }
-.w-pass-date { font-size: 13px; font-weight: 600; }
 .w-pass-perf { position: relative; margin: 0 18px; border-top: 2px dashed rgba(23, 35, 31, 0.35); }
 .w-pass-perf::before, .w-pass-perf::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--lp-ink); }
 .w-pass-perf::before { left: -30px; }
